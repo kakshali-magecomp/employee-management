@@ -32,10 +32,7 @@
         </button>
     </form>
 
-    <p class="text-sm mt-4 text-center">
-        Don't have an account?
-        <a href="/register" class="text-blue-600">Register</a>
-    </p>
+    
 
 </div>
 

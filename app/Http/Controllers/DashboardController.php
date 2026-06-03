@@ -5,82 +5,89 @@ namespace App\Http\Controllers;
 use App\Models\Employee;
 use App\Models\Department;
 use App\Models\LeaveRequest;
-use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     /**
-     * Dashboard home page
+     * Admin Dashboard
      */
-    public function index()
-    {
-        // Basic counts
-        $totalEmployees = Employee::count();
-        $totalDepartments = Department::count();
-
-        // Active employees using scope
-        $activeEmployees = Employee::active()->count();
-
-        //  Leave stats
-        $pendingLeaves = LeaveRequest::pending()->count();
-        $approvedLeaves = LeaveRequest::approved()->count();
-        $rejectedLeaves = LeaveRequest::rejected()->count();
-
-        // Department-wise employee count
-        $departmentWiseEmployees = Department::withCount('employees')->get();
-
-        return view('dashboard', compact(
-            'totalEmployees',
-            'totalDepartments',
-            'activeEmployees',
-            'pendingLeaves',
-            'approvedLeaves',
-            'rejectedLeaves',
-            'departmentWiseEmployees'
-        ));
-    }
-    public function employee()
-    {
-        $employeeId = auth()->user()->employee->id;
-        $pendingCount = LeaveRequest::where('employee_id', $employeeId)->where('status', 'pending')->count();
-        $rejectedCount = LeaveRequest::where('employee_id', $employeeId)->where('status', 'rejected')->count();
-        $approvedCount = LeaveRequest::where('employee_id', $employeeId)->where('status', 'approved')->count();
-        return view('dashboard.employee', compact('pendingCount', 'rejectedCount', 'approvedCount'));
-        // return view('dashboard.employee');
-    }
-    public function employeeHome()
-    {
-        return view('dashboard.employee');
-    }
-    public function manager()
-    {
-        $pendingLeaves = LeaveRequest::pending()->count();
-        $rejectedLeaves = LeaveRequest::rejected()->count();
-        $totalEmployees = Employee::count();
-        $totalDepartments = Department::count();
-        $activeEmployees = Employee::active()->count();
-        return view('dashboard.manager', compact('pendingLeaves', 'rejectedLeaves', 'totalEmployees', 'totalDepartments', 'activeEmployees'));
-    }
     public function admin()
     {
+        $employees = Employee::with('department')->get();
+        $totalEmployees = $employees->count();
+        $totalDepartments = Department::count();
+        $activeEmployees = $employees->activeCount();
+
+        $pendingLeaves = LeaveRequest::where('status','pending')->count();
+        $departmentWiseEmployees = $employees->departmentWise();//this come from employeecollection
+
+        return view('dashboard.admin',compact(//is a PHP function that creates an array from variables.
+                'totalEmployees',
+                'totalDepartments',
+                'activeEmployees',
+                'pendingLeaves',
+                'departmentWiseEmployees'
+            )
+        );
+    }
+
+    /**
+     * Manager Dashboard
+     */
+    public function manager()
+    {
         $totalEmployees = Employee::count();
         $totalDepartments = Department::count();
-        $pendingLeaves = LeaveRequest::pending()->count();
-        return view('dashboard.admin', compact('totalEmployees', 'totalDepartments', 'pendingLeaves'));
+        $activeEmployees = Employee::where('status','active')->count();
+
+        $pendingLeaves = LeaveRequest::where('status','pending')->count();
+
+        $rejectedLeaves = LeaveRequest::where('status','rejected')->count();
+
+        return view('dashboard.manager',
+            compact(
+                'totalEmployees',
+                'totalDepartments',
+                'activeEmployees',
+                'pendingLeaves',
+                'rejectedLeaves'
+            )
+        );
     }
+
+    /**
+     * Employee Dashboard
+     */
+    public function employee()
+    {
+        $employee = auth()->user()->employee;
+        $pendingCount = LeaveRequest::where('employee_id',$employee->id)->where('status','pending')->count();
+        $approvedCount = LeaveRequest::where('employee_id',$employee->id)->where('status','approved')->count();
+        $rejectedCount = LeaveRequest::where('employee_id',$employee->id)->where('status','rejected')->count();
+        return view('dashboard.employee',compact(
+                'pendingCount',
+                'approvedCount',
+                'rejectedCount'
+            )
+        );
+    }
+
+    /**
+     * Employee Leave History
+     */
     public function myLeaves()
     {
-        $employeeId = auth()->user()->employee->id;
-        $leaves = LeaveRequest::where('employee_id', $employeeId)->get();
+        $employee = auth()->user()->employee;
+        $leaves = LeaveRequest::where('employee_id',$employee->id)->get();
         $pendingCount = $leaves->where('status', 'pending')->count();
         $approvedCount = $leaves->where('status', 'approved')->count();
         $rejectedCount = $leaves->where('status', 'rejected')->count();
-
-        return view('dashboard.employee.leaves', compact(
-            'leaves',
-            'pendingCount',
-            'approvedCount',
-            'rejectedCount'
-        ));
+        return view('dashboard.employee.leaves',compact(
+                'leaves',
+                'pendingCount',
+                'approvedCount',
+                'rejectedCount'
+            )
+        );
     }
 }

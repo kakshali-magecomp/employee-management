@@ -1,80 +1,137 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Admin Dashboard</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
+@extends('layouts.app')
 
-<body class="bg-gray-100">
+@section('title', 'Admin Dashboard')
 
-<!-- HEADER -->
-<div class="bg-white p-4 shadow flex items-center justify-between">
-    <h1 class="text-xl font-bold">Admin Dashboard</h1>
-    <form method="POST" action="/logout">
-        @csrf
-        <button class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
-            Logout
-        </button>
-    </form>
+@section('content')
+
+<!-- Page Heading -->
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+        Admin Dashboard
+    </h1>
+
+    <p class="text-gray-500 mt-1">
+        Employee Management System Overview
+    </p>
 </div>
 
-<!-- CONTENT -->
-<div class="p-6">
+<!-- Statistics Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
 
-    <h2 class="text-lg mb-4">
-        Welcome, {{ auth()->user()->name }}
-    </h2>
+    <!-- Total Employees -->
+    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-blue-500 hover:shadow-lg transition">
+        <h3 class="text-gray-500 text-sm font-semibold uppercase">
+            Total Employees
+        </h3>
 
-    <!-- CARDS -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-
-        <div class="bg-white p-5 rounded shadow text-center">
-            <h3 class="text-gray-500">Total Employees</h3>
-            <p class="text-2xl font-bold">{{ $totalEmployees }}</p>
-        </div>
-
-        <div class="bg-white p-5 rounded shadow text-center">
-            <h3 class="text-gray-500">Departments</h3>
-            <p class="text-2xl font-bold">{{ $totalDepartments }}</p>
-        </div>
-
-        <div class="bg-white p-5 rounded shadow text-center">
-            <h3 class="text-gray-500">Pending Leaves</h3>
-            <p class="text-2xl font-bold text-yellow-500">
-                {{ $pendingLeaves }}
-            </p>
-        </div>
-
+        <p class="text-4xl font-bold text-blue-600 mt-2">
+            {{ $totalEmployees }}
+        </p>
     </div>
 
-    <div class="mt-6 bg-white p-5 rounded shadow">
-        <a href="/employees/create" class="bg-blue-600 text-white px-4 py-2 rounded inline-block">
-            Create Employee
-        </a>
-        <a href="/departments/create" class="bg-green-600 text-white px-4 py-2 rounded inline-block ml-2">
-            Create Department
-        </a>
-        <a href="/leave_requests" class="bg-yellow-600 text-white px-4 py-2 rounded inline-block ml-2">
-            Manage Leaves
-        </a>
+    <!-- Total Departments -->
+    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-green-500 hover:shadow-lg transition">
+        <h3 class="text-gray-500 text-sm font-semibold uppercase">
+            Total Departments
+        </h3>
+
+        <p class="text-4xl font-bold text-green-600 mt-2">
+            {{ $totalDepartments }}
+        </p>
     </div>
 
-    <!-- SIMPLE INFO BOX -->
-    <div class="mt-6 bg-white p-5 rounded shadow">
+    <!-- Active Employees -->
+    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-purple-500 hover:shadow-lg transition">
+        <h3 class="text-gray-500 text-sm font-semibold uppercase">
+            Active Employees
+        </h3>
 
-        <h3 class="text-lg font-bold mb-2">Quick Info</h3>
-
-        <ul class="list-disc ml-6 text-gray-700">
-            <li>Manage Employees</li>
-            <li>Manage Departments</li>
-            <li>Approve Leave Requests</li>
-        </ul>
-
+        <p class="text-4xl font-bold text-purple-600 mt-2">
+            {{ $activeEmployees }}
+        </p>
     </div>
-    
+
+    <!-- Pending Leaves -->
+    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-red-500 hover:shadow-lg transition">
+        <h3 class="text-gray-500 text-sm font-semibold uppercase">
+            Pending Leaves
+        </h3>
+
+        <p class="text-4xl font-bold text-red-600 mt-2">
+            {{ $pendingLeaves }}
+        </p>
+    </div>
 
 </div>
 
-</body>
-</html>
+<!-- Department Table -->
+<div class="bg-white rounded-xl shadow-md overflow-hidden">
+
+    <div class="px-6 py-4 border-b bg-gray-50">
+        <h2 class="text-xl font-semibold text-gray-800">
+            Department-wise Employee Count
+        </h2>
+    </div>
+
+    <div class="overflow-x-auto">
+
+        <table class="min-w-full">
+
+            <thead class="bg-gray-100">
+
+                <tr>
+                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">
+                        Department Name
+                    </th>
+
+                    <th class="px-6 py-4 text-center text-sm font-semibold text-gray-700">
+                        Employee Count
+                    </th>
+                </tr>
+
+            </thead>
+
+            <tbody class="divide-y divide-gray-200">
+
+                @forelse($departmentWiseEmployees as $departmentName => $count)
+
+                    <tr class="hover:bg-gray-50 transition">
+
+                        <td class="px-6 py-4 font-medium text-gray-800">
+                            {{ $departmentName }}
+                        </td>
+
+                        <td class="px-6 py-4 text-center">
+
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-semibold">
+                                {{ $count }}
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                @empty
+
+                    <tr>
+
+                        <td colspan="2"
+                            class="px-6 py-8 text-center text-gray-500">
+
+                            No department data available.
+
+                        </td>
+
+                    </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+@endsection

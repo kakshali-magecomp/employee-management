@@ -13,7 +13,6 @@ class LeaveRequestController extends Controller
     public function index()
     {
         $leaves = LeaveRequest::with('employee')->latest()->get();
-
         return view('leave_requests.index', compact('leaves'));
     }
 
@@ -52,7 +51,6 @@ class LeaveRequestController extends Controller
     public function show(string $id)
     {
         $leave = LeaveRequest::with('employee')->findOrFail($id);
-
         return view('leave_requests.show', compact('leave'));
     }
 
@@ -60,7 +58,6 @@ class LeaveRequestController extends Controller
     public function edit(string $id)
     {
         $leave = LeaveRequest::findOrFail($id);
-
         return view('leave_requests.edit', compact('leave'));
     }
 
@@ -69,7 +66,6 @@ class LeaveRequestController extends Controller
     public function update(Request $request, string $id)
     {
         $leave = LeaveRequest::findOrFail($id);
-
         $request->validate([
             'status' => 'required|in:pending,approved,rejected',
         ]);
@@ -98,7 +94,6 @@ class LeaveRequestController extends Controller
     {
         $leave = LeaveRequest::findOrFail($id);
         $leave->update(['status' => 'approved']);
-
         return back()->with('success', 'Leave approved');
     }
 
@@ -108,7 +103,6 @@ class LeaveRequestController extends Controller
     {
         $leave = LeaveRequest::findOrFail($id);
         $leave->update(['status' => 'rejected']);
-
         return back()->with('success', 'Leave rejected');
     }
     public function myLeaves()
@@ -118,7 +112,6 @@ class LeaveRequestController extends Controller
         $pendingCount = $leaves->where('status', 'pending')->count();
         $approvedCount = $leaves->where('status', 'approved')->count();
         $rejectedCount = $leaves->where('status', 'rejected')->count();
-
         return view('dashboard.employee.leaves', compact('leaves', 'pendingCount', 'approvedCount', 'rejectedCount'));
     }                                                   
     

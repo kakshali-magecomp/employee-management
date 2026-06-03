@@ -14,9 +14,9 @@ use App\Http\Controllers\LeaveRequestController;
 |--------------------------------------------------------------------------
 */
 
-// Register
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register']);
+// // Register
+// Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+// Route::post('/register', [AuthController::class, 'register']);
 
 // Login
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

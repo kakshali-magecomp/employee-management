@@ -11,7 +11,6 @@ class DepartmentController extends Controller
     public function index()
     {
         $departments = Department::withCount('employees')->get();
-
         return view('departments.index', compact('departments'));
     }
 
@@ -22,7 +21,7 @@ class DepartmentController extends Controller
     }
 
     //store new department
-    public function store(Request $request)
+    public function store(Request $request)//coming from HTML form
     {
         $request->validate([
             'name' => 'required|unique:departments,name',
@@ -42,7 +41,6 @@ class DepartmentController extends Controller
     public function show(string $id)
     {
         $department = Department::with('employees')->findOrFail($id);
-
         return view('departments.show', compact('department'));
     }
 
@@ -50,15 +48,13 @@ class DepartmentController extends Controller
     public function edit(string $id)
     {
         $department = Department::findOrFail($id);
-
         return view('departments.edit', compact('department'));
     }
 
     //update department
     public function update(Request $request, string $id)
     {
-        $department = Department::findOrFail($id);
-
+        $department = Department::findOrFail($id); 
         $request->validate([
             'name' => 'required|unique:departments,name,' . $id,
             'description' => 'nullable|string',

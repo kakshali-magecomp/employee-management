@@ -1,81 +1,156 @@
 @php
-    $authUser = auth()->user();
+$authUser = auth()->user();
 @endphp
+
 @extends('layouts.app')
 
 @section('title', 'Employees')
 
 @section('content')
-<!-- if auther is manager then disable add employee button -->
+
+<div class="flex justify-between items-center mb-6">
+
+<h1 class="text-3xl font-bold text-gray-800">
+    Employee Management
+</h1>
+
 @if($authUser->role != 'manager')
-<a href="/employees/create"
-   class="bg-blue-600 text-white px-4 py-2 rounded mb-4 inline-block">
-    + Add Employee
-</a>
+    <a href="{{ route('employees.create') }}"
+       class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2 rounded-lg shadow transition">
+        + Add Employee
+    </a>
 @endif
 
-@if(session('success'))
-    <div class="bg-green-100 text-green-600 p-2 mb-4 rounded">
-        {{ session('success') }}
-    </div>
+
+</div>
+
+@if(session('success')) <div class="bg-green-100 border border-green-300 text-green-700 px-4 py-3 rounded mb-4">
+{{ session('success') }} </div>
 @endif
 
-<div class="bg-white shadow rounded overflow-x-auto">
+<div class="bg-white shadow-lg rounded-lg overflow-hidden">
 
-<table class="w-full">
 
-    <thead class="bg-gray-200">
-        <tr>
-            <th class="p-2">Name</th>
-            <th>Email</th>
-            <th>Department</th>
-            <th>Designation</th>
-            <th>Status</th>
-            <th>Action</th>
-        </tr>
-    </thead>
+<div class="px-6 py-4 border-b">
+    <h2 class="text-lg font-semibold text-gray-700">
+        Employee List
+    </h2>
+</div>
 
-    <tbody>
-        @foreach($employees as $employee)
-        <tr class="border-b">
+<div class="overflow-x-auto">
 
-            <td class="p-2">{{ $employee->name }}</td>
-            <td>{{ $employee->email }}</td>
-            <td>{{ $employee->department->name ?? '-' }}</td>
-            <td>{{ $employee->designation }}</td>
+    <table class="min-w-full divide-y divide-gray-200">
 
-            <td>
-                <span class="px-2 py-1 text-white rounded
-                    {{ $employee->status == 'active' ? 'bg-green-500' : 'bg-red-500' }}">
-                    {{ $employee->status }}
-                </span>
-            </td>
+        <thead class="bg-gray-100">
+            <tr>
+                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">
+                    Name
+                </th>
 
-            <td class="p-2 space-x-2">
+                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">
+                    Email
+                </th>
 
-                <a href="/employees/{{ $employee->id }}/edit"
-                   class="text-blue-600">Edit</a>
-                <!-- //if auther is manager then disable delete button -->
-                @if($authUser->role != 'manager')
-                <form action="/employees/{{ $employee->id }}"
-                      method="POST"
-                      class="inline">
-                    @csrf
-                    @method('DELETE')
+                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">
+                    Department
+                </th>
 
-                    <button class="text-red-600"
-                            onclick="return confirm('Delete employee?')">
-                        Delete
-                    </button>
-                </form>
-                @endif
-            </td>
+                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">
+                    Designation
+                </th>
 
-        </tr>
-        @endforeach
-    </tbody>
+                <th class="px-6 py-3 text-center text-sm font-semibold text-gray-700">
+                    Status
+                </th>
 
-</table>
+                <th class="px-6 py-3 text-center text-sm font-semibold text-gray-700">
+                    Actions
+                </th>
+            </tr>
+        </thead>
+
+        <tbody class="divide-y divide-gray-100">
+
+            @forelse($employees as $employee)
+
+                <tr class="hover:bg-gray-50 transition">
+
+                    <td class="px-6 py-4 font-medium text-gray-800">
+                        {{ $employee->name }}
+                    </td>
+
+                    <td class="px-6 py-4 text-gray-600">
+                        {{ $employee->email }}
+                    </td>
+
+                    <td class="px-6 py-4 text-gray-600">
+                        {{ $employee->department->name ?? '-' }}
+                    </td>
+
+                    <td class="px-6 py-4 text-gray-600">
+                        {{ $employee->designation }}
+                    </td>
+
+                    <td class="px-6 py-4 text-center">
+
+                        @if($employee->status == 'active')
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">
+                                Active
+                            </span>
+                        @else
+                            <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-medium">
+                                Inactive
+                            </span>
+                        @endif
+
+                    </td>
+
+                    <td class="px-6 py-4 text-center">
+
+                        <a href="{{ route('employees.edit', $employee->id) }}"
+                           class="inline-block bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded mr-2 transition">
+                            Edit
+                        </a>
+
+                        @if($authUser->role != 'manager')
+
+                            <form action="{{ route('employees.destroy', $employee->id) }}"
+                                  method="POST"
+                                  class="inline">
+
+                                @csrf
+                                @method('DELETE')
+
+                                <button
+                                    onclick="return confirm('Delete employee?')"
+                                    class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded transition">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        @endif
+
+                    </td>
+
+                </tr>
+
+            @empty
+
+                <tr>
+                    <td colspan="6" class="text-center py-8 text-gray-500">
+                        No employees found.
+                    </td>
+                </tr>
+
+            @endforelse
+
+        </tbody>
+
+    </table>
+
+</div>
+
 
 </div>
 

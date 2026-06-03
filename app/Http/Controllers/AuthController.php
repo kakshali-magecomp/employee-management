@@ -10,30 +10,30 @@ use Illuminate\Support\Facades\Hash;
 class AuthController extends Controller
 {
     //REGISTER
-    public function showRegister()
-    {
-        return view('auth.register');
-    }
+    // public function showRegister()
+    // {
+    //     return view('auth.register');
+    // }
 
-    public function register(Request $request)
-    {
-        $request->validate([
-            'name' => 'required',
-            'email' => 'required|email|unique:users',
-            'password' => 'required|min:6|confirmed',
-        ]);
+    // public function register(Request $request)
+    // {
+    //     $request->validate([
+    //         'name' => 'required',
+    //         'email' => 'required|email|unique:users',
+    //         'password' => 'required|min:6|confirmed',
+    //     ]);
 
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'role' => 'employee',
-        ]);
+    //     $user = User::create([
+    //         'name' => $request->name,
+    //         'email' => $request->email,
+    //         'password' => Hash::make($request->password),
+    //         'role' => 'employee',
+    //     ]);
 
-        Auth::login($user);
+    //     Auth::login($user);
 
-        return $this->redirectUser($user);
-    }
+    //     return $this->redirectUser($user);
+    // }
 
     // LOGIN
     public function showLogin()

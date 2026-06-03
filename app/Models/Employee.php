@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Collections\EmployeeCollection;
 
 class Employee extends Model
 {
@@ -47,8 +48,15 @@ class Employee extends Model
     {
         return $query->where('status', 'active');
     }
+
+    //employee belong to an user
     public function user()
     {
         return $this->belongsTo(User::class);
     }   
+    //return App\Collections\EmployeeCollection
+    public function newCollection(array $models = [])
+    {
+        return new EmployeeCollection($models);
+    }
 }
