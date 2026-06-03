@@ -13,6 +13,7 @@
             <th>From</th>
             <th>To</th>
             <th>Status</th>
+            <th>Reason</th>
             <th>Action</th>
         </tr>
     </thead>
@@ -24,6 +25,7 @@
             <td>{{ $leave->from_date }}</td>
             <td>{{ $leave->to_date }}</td>
             <td>{{ $leave->status }}</td>
+            <td>{{ $leave->reason }}</td>
             <td>
                 <a href="/leave/{{ $leave->id }}/approve" class="text-green-600">Approve</a>
                 |

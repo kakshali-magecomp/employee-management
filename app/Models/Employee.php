@@ -17,6 +17,7 @@ class Employee extends Model
         'department_id',
         'name',
         'email',
+        'password',
         'phone',
         'designation',
         'joining_date',

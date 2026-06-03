@@ -41,6 +41,15 @@ class DashboardController extends Controller
     }
     public function employee()
     {
+        $employeeId = auth()->user()->employee->id;
+        $pendingCount = LeaveRequest::where('employee_id', $employeeId)->where('status', 'pending')->count();
+        $rejectedCount = LeaveRequest::where('employee_id', $employeeId)->where('status', 'rejected')->count();
+        $approvedCount = LeaveRequest::where('employee_id', $employeeId)->where('status', 'approved')->count();
+        return view('dashboard.employee', compact('pendingCount', 'rejectedCount', 'approvedCount'));
+        // return view('dashboard.employee');
+    }
+    public function employeeHome()
+    {
         return view('dashboard.employee');
     }
     public function manager()
@@ -61,7 +70,17 @@ class DashboardController extends Controller
     }
     public function myLeaves()
     {
-        $leaves = LeaveRequest::where('user_id', auth()->id())->get();
-        return view('dashboard.employee.leaves', compact('leaves'));
+        $employeeId = auth()->user()->employee->id;
+        $leaves = LeaveRequest::where('employee_id', $employeeId)->get();
+        $pendingCount = $leaves->where('status', 'pending')->count();
+        $approvedCount = $leaves->where('status', 'approved')->count();
+        $rejectedCount = $leaves->where('status', 'rejected')->count();
+
+        return view('dashboard.employee.leaves', compact(
+            'leaves',
+            'pendingCount',
+            'approvedCount',
+            'rejectedCount'
+        ));
     }
 }

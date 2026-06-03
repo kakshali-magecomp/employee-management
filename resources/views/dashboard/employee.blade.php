@@ -11,9 +11,12 @@
 <!-- HEADER -->
 <div class="bg-white p-4 shadow flex items-center justify-between">
     <h1 class="text-xl font-bold">Employee Dashboard</h1>
-    <a href="/logout" class="bg-red-600 text-white px-4 py-2 rounded inline-block mt-2">
-        logout
-    </a>
+    <form method="POST" action="/logout">
+        @csrf
+        <button class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+            Logout
+        </button>
+    </form>
 </div>
 
 <!-- CONTENT -->
@@ -43,9 +46,25 @@
             <h3 class="text-gray-500 mb-2">My Leave Status</h3>
 
             <p class="text-yellow-600 font-bold">
-                Pending Leaves: {{ $pendingLeaves ?? 0 }}
+                Pending Leaves: {{ $pendingCount ?? 0 }}
             </p>
 
+        </div>
+        <!-- LEAVE STATUS -->
+        <div class="bg-white p-5 rounded shadow">   
+
+            <h3 class="text-gray-500 mb-2">Approved Leaves</h3> 
+            <p class="text-green-600 font-bold">
+                Approved Leaves: {{ $approvedCount ?? 0 }}
+            </p>
+</div>
+        <!-- LEAVE STATUS -->
+        <div class="bg-white p-5 rounded shadow">   
+
+            <h3 class="text-gray-500 mb-2">Rejected Leaves</h3> 
+            <p class="text-red-600 font-bold">
+                Rejected Leaves: {{ $rejectedCount ?? 0 }}
+            </p>    
         </div>
 
     </div>

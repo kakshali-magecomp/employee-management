@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // ================= REGISTER =================
+    //REGISTER
     public function showRegister()
     {
         return view('auth.register');
@@ -35,7 +35,7 @@ class AuthController extends Controller
         return $this->redirectUser($user);
     }
 
-    // ================= LOGIN =================
+    // LOGIN
     public function showLogin()
     {
         return view('auth.login');
@@ -62,7 +62,7 @@ class AuthController extends Controller
         ]);
     }
 
-    // ================= LOGOUT =================
+    // LOGOUT 
     public function logout(Request $request)
     {
         Auth::logout();
@@ -73,7 +73,7 @@ class AuthController extends Controller
         return redirect()->route('login');
     }
 
-    // ================= ROLE REDIRECT (FIXED) =================
+    // ROLE REDIRECT (FIXED)
     private function redirectUser($user)
     {
         if ($user->role === 'admin') {

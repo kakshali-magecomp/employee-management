@@ -11,9 +11,7 @@ use Illuminate\Support\Facades\DB;
 
 class EmployeeController extends Controller
 {
-    /**
-     * Show all employees
-     */
+    // show all employee
     public function index()
     {
         $employees = Employee::with('department', 'user')->get();
@@ -21,9 +19,7 @@ class EmployeeController extends Controller
         return view('employees.index', compact('employees'));
     }
 
-    /**
-     * Show create form
-     */
+    // show create form
     public function create()
     {
         $departments = Department::all();
@@ -31,14 +27,14 @@ class EmployeeController extends Controller
         return view('employees.create', compact('departments'));
     }
 
-    /**
-     * Store new employee
-     */
+    
+     //Store new employee
     public function store(Request $request)
     {
         $request->validate([
             'name' => 'required',
-            'email' => 'required|email|unique:users,email', // ✅ FIXED
+            'email' => 'required|email|unique:users,email', 
+            'password' => 'required|min:6',
             'phone' => 'nullable',
             'designation' => 'required',
             'joining_date' => 'required|date',
@@ -49,15 +45,15 @@ class EmployeeController extends Controller
 
         try {
 
-            // 👤 Create user
+            //Create user
             $user = User::create([
                 'name' => $request->name,
                 'email' => $request->email,
-                'password' => Hash::make('password'),
+                'password' => Hash::make($request->password),
                 'role' => 'employee',
             ]);
 
-            // 👨‍💼 Create employee profile
+            // Create employee profile
             Employee::create([
                 'user_id' => $user->id,
                 'department_id' => $request->department_id,
@@ -66,7 +62,7 @@ class EmployeeController extends Controller
                 'phone' => $request->phone,
                 'designation' => $request->designation,
                 'joining_date' => $request->joining_date,
-                'status' => 'active',
+                'status' => $request->status,            
             ]);
 
             DB::commit();
@@ -82,9 +78,7 @@ class EmployeeController extends Controller
         }
     }
 
-    /**
-     * Show single employee
-     */
+     //Show single employee
     public function show(string $id)
     {
         $employee = Employee::with('department', 'user', 'leaveRequests')
@@ -93,9 +87,7 @@ class EmployeeController extends Controller
         return view('employees.show', compact('employee'));
     }
 
-    /**
-     * Show edit form
-     */
+    //Show edit form
     public function edit(string $id)
     {
         $employee = Employee::findOrFail($id);
@@ -104,16 +96,14 @@ class EmployeeController extends Controller
         return view('employees.edit', compact('employee', 'departments'));
     }
 
-    /**
-     * Update employee
-     */
+    //Update employee
     public function update(Request $request, string $id)
     {
         $employee = Employee::findOrFail($id);
 
         $request->validate([
             'name' => 'required',
-            'email' => 'required|email|unique:users,email,' . $employee->user_id, // ✅ FIXED
+            'email' => 'required|email|unique:users,email,' . $employee->user_id, 
             'phone' => 'nullable',
             'designation' => 'required',
             'joining_date' => 'required|date',
@@ -124,7 +114,7 @@ class EmployeeController extends Controller
 
         try {
 
-            // 👨‍💼 Update employee
+            // Update employee
             $employee->update([
                 'name' => $request->name,
                 'email' => $request->email,
@@ -132,9 +122,10 @@ class EmployeeController extends Controller
                 'designation' => $request->designation,
                 'joining_date' => $request->joining_date,
                 'department_id' => $request->department_id,
+                'status' => $request->status,
             ]);
 
-            // 👤 Sync user
+            // Sync user
             if ($employee->user) {
                 $employee->user->update([
                     'name' => $request->name,
@@ -155,9 +146,7 @@ class EmployeeController extends Controller
         }
     }
 
-    /**
-     * Delete employee
-     */
+    // Delete employee
     public function destroy(string $id)
     {
         $employee = Employee::findOrFail($id);

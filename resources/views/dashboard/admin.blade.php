@@ -11,9 +11,12 @@
 <!-- HEADER -->
 <div class="bg-white p-4 shadow flex items-center justify-between">
     <h1 class="text-xl font-bold">Admin Dashboard</h1>
-    <a href="/logout" class="bg-red-600 text-white px-4 py-2 rounded inline-block mt-2">
-        logout
-    </a>
+    <form method="POST" action="/logout">
+        @csrf
+        <button class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+            Logout
+        </button>
+    </form>
 </div>
 
 <!-- CONTENT -->

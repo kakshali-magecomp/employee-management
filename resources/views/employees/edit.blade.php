@@ -42,6 +42,12 @@
 
 </select>
 
+<!-- status -->
+<select name="status" class="w-full border p-2 rounded" required>
+    <option value="active" {{ $employee->status == 'active' ? 'selected' : '' }}>Active</option>
+    <option value="inactive" {{ $employee->status == 'inactive' ? 'selected' : '' }}>Inactive</option>
+</select>
+
 <button class="bg-green-600 text-white px-4 py-2 rounded">
     Update Employee
 </button>

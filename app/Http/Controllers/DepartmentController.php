@@ -7,9 +7,7 @@ use Illuminate\Http\Request;
 
 class DepartmentController extends Controller
 {
-    /**
-     * Show all departments
-     */
+    //show all department
     public function index()
     {
         $departments = Department::withCount('employees')->get();
@@ -17,17 +15,13 @@ class DepartmentController extends Controller
         return view('departments.index', compact('departments'));
     }
 
-    /**
-     * Show create form
-     */
+    //show create form
     public function create()
     {
         return view('departments.create');
     }
 
-    /**
-     * Store new department
-     */
+    //store new department
     public function store(Request $request)
     {
         $request->validate([
@@ -44,9 +38,7 @@ class DepartmentController extends Controller
             ->with('success', 'Department created successfully');
     }
 
-    /**
-     * Show single department
-     */
+    //show single department
     public function show(string $id)
     {
         $department = Department::with('employees')->findOrFail($id);
@@ -54,9 +46,7 @@ class DepartmentController extends Controller
         return view('departments.show', compact('department'));
     }
 
-    /**
-     * Show edit form
-     */
+    //show edit form
     public function edit(string $id)
     {
         $department = Department::findOrFail($id);
@@ -64,9 +54,7 @@ class DepartmentController extends Controller
         return view('departments.edit', compact('department'));
     }
 
-    /**
-     * Update department
-     */
+    //update department
     public function update(Request $request, string $id)
     {
         $department = Department::findOrFail($id);
@@ -85,9 +73,7 @@ class DepartmentController extends Controller
             ->with('success', 'Department updated successfully');
     }
 
-    /**
-     * Delete department
-     */
+        //delete department
     public function destroy(string $id)
     {
         $department = Department::findOrFail($id);

@@ -23,7 +23,7 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 
 // Logout
-Route::get('/logout', [AuthController::class, 'logout'])
+Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
@@ -85,6 +85,8 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('/leave/{id}/reject', [LeaveRequestController::class, 'reject'])
             ->name('leave.reject');
+
+        
     });
 
 

@@ -8,9 +8,8 @@ use Illuminate\Http\Request;
 
 class LeaveRequestController extends Controller
 {
-    /**
-     * Show all leave requests
-     */
+    
+    //Show all leave requests
     public function index()
     {
         $leaves = LeaveRequest::with('employee')->latest()->get();
@@ -18,17 +17,15 @@ class LeaveRequestController extends Controller
         return view('leave_requests.index', compact('leaves'));
     }
 
-    /**
-     * Show create leave form (employee)
-     */
+    
+    //Show create leave form (employee)
     public function create()
     {
         return view('leave_requests.create');
     }
 
-    /**
-     * Store new leave request (employee)
-     */
+
+    //Store new leave request (employee)
     public function store(Request $request)
     {
         $request->validate([
@@ -51,9 +48,7 @@ class LeaveRequestController extends Controller
             ->with('success', 'Leave request submitted successfully');
     }
 
-    /**
-     * Show single leave request
-     */
+    // Show single leave request
     public function show(string $id)
     {
         $leave = LeaveRequest::with('employee')->findOrFail($id);
@@ -61,9 +56,7 @@ class LeaveRequestController extends Controller
         return view('leave_requests.show', compact('leave'));
     }
 
-    /**
-     * Edit leave request (optional - usually admin use)
-     */
+    // Edit leave request (optional - usually admin use)
     public function edit(string $id)
     {
         $leave = LeaveRequest::findOrFail($id);
@@ -71,9 +64,8 @@ class LeaveRequestController extends Controller
         return view('leave_requests.edit', compact('leave'));
     }
 
-    /**
-     * Update leave request (admin/manager)
-     */
+    
+    //Update leave request (admin/manager)
     public function update(Request $request, string $id)
     {
         $leave = LeaveRequest::findOrFail($id);
@@ -90,9 +82,8 @@ class LeaveRequestController extends Controller
             ->with('success', 'Leave request updated successfully');
     }
 
-    /**
-     * Delete leave request
-     */
+
+    //Delete leave request
     public function destroy(string $id)
     {
         $leave = LeaveRequest::findOrFail($id);
@@ -102,9 +93,7 @@ class LeaveRequestController extends Controller
             ->with('success', 'Leave request deleted successfully');
     }
 
-    /**
-     * Approve leave (custom action)
-     */
+    //Approve leave (custom action)
     public function approve($id)
     {
         $leave = LeaveRequest::findOrFail($id);
@@ -113,9 +102,8 @@ class LeaveRequestController extends Controller
         return back()->with('success', 'Leave approved');
     }
 
-    /**
-     * Reject leave (custom action)
-     */
+    
+    //Reject leave (custom action)
     public function reject($id)
     {
         $leave = LeaveRequest::findOrFail($id);
@@ -126,8 +114,12 @@ class LeaveRequestController extends Controller
     public function myLeaves()
     {
         $leaves = LeaveRequest::where('employee_id', auth()->user()->employee->id)->get();
+        //pendinf leave count
+        $pendingCount = $leaves->where('status', 'pending')->count();
+        $approvedCount = $leaves->where('status', 'approved')->count();
+        $rejectedCount = $leaves->where('status', 'rejected')->count();
 
-        return view('dashboard.employee.leaves', compact('leaves'));
+        return view('dashboard.employee.leaves', compact('leaves', 'pendingCount', 'approvedCount', 'rejectedCount'));
     }                                                   
     
 }
