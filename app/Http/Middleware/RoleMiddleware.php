@@ -11,7 +11,10 @@ class RoleMiddleware
     /**
      * Handle an incoming request.
      */
-    public function handle($request, Closure $next, ...$roles)
+    // $request → current HTTP request
+    // $next → allows request to continue
+    // ...$roles → multiple roles passed dynamically
+    public function handle($request, Closure $next, ...$roles)//closure-next step in pipeline
 {
     if (!auth()->check()) {
         return redirect('/login');
@@ -21,6 +24,6 @@ class RoleMiddleware
         abort(403, 'Unauthorized access');
     }
 
-    return $next($request);
+    return $next($request);//pass request to controller
 }
 }

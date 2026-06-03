@@ -1,5 +1,5 @@
 @extends('layouts.app')
-
+<!-- set page title dynamicaly -->
 @section('title', 'Admin Dashboard')
 
 @section('content')
@@ -131,7 +131,76 @@
         </table>
 
     </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+
+    <!-- Leave Chart -->
+    <div class="bg-white p-6 rounded-xl shadow">
+
+        <h2 class="text-lg font-bold mb-4">
+            Leave Status Overview
+        </h2>
+
+        <div class="h-64">
+            <canvas id="leaveChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- Department Chart -->
+    <div class="bg-white p-6 rounded-xl shadow">
+
+        <h2 class="text-lg font-bold mb-4">
+            Employees by Department
+        </h2>
+
+        <div class="h-80">
+            <canvas id="departmentChart"></canvas>
+        </div>
+
+    </div>
 
 </div>
+</div>
+<script>
+    // Leave Chart
+    new Chart(document.getElementById('leaveChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Pending', 'Approved', 'Rejected'],
+            datasets: [{
+                data: [
+                    {{ $pendingLeaves }},
+                    {{ $approvedLeaves }},
+                    {{ $rejectedLeaves }}
+                ],
+                backgroundColor: [
+                    '#facc15',
+                    '#22c55e',
+                    '#ef4444'
+                ]
+            }]
+        }
+    });
 
+    // Department Chart
+    new Chart(document.getElementById('departmentChart'), {
+        type: 'bar',
+        data: {
+            labels: [
+                @foreach($departmentWiseEmployeess as $dept)
+                    "{{ $dept->department->name ?? 'N/A' }}",
+                @endforeach
+            ],
+            datasets: [{
+                label: 'Employees',
+                data: [
+                    @foreach($departmentWiseEmployeess as $dept)
+                        {{ $dept->total }},
+                    @endforeach
+                ],
+                backgroundColor: '#3b82f6'
+            }]
+        }
+    });
+</script>
 @endsection

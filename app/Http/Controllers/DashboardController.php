@@ -17,16 +17,23 @@ class DashboardController extends Controller
         $totalEmployees = $employees->count();
         $totalDepartments = Department::count();
         $activeEmployees = $employees->activeCount();
-
         $pendingLeaves = LeaveRequest::where('status','pending')->count();
+        $rejectedLeaves = LeaveRequest::where('status', 'rejected')->count();
+        $approvedLeaves = LeaveRequest::where('status', 'approved')->count();
         $departmentWiseEmployees = $employees->departmentWise();//this come from employeecollection
-
+        $departmentWiseEmployeess = Employee::selectRaw('department_id, count(*) as total')
+        ->groupBy('department_id')
+        ->with('department')
+        ->get();
         return view('dashboard.admin',compact(//is a PHP function that creates an array from variables.
                 'totalEmployees',
                 'totalDepartments',
                 'activeEmployees',
                 'pendingLeaves',
-                'departmentWiseEmployees'
+                'approvedLeaves',
+                'rejectedLeaves',
+                'departmentWiseEmployees',
+                'departmentWiseEmployeess'
             )
         );
     }
@@ -39,9 +46,7 @@ class DashboardController extends Controller
         $totalEmployees = Employee::count();
         $totalDepartments = Department::count();
         $activeEmployees = Employee::where('status','active')->count();
-
         $pendingLeaves = LeaveRequest::where('status','pending')->count();
-
         $rejectedLeaves = LeaveRequest::where('status','rejected')->count();
 
         return view('dashboard.manager',

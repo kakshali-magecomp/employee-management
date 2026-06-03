@@ -8,6 +8,8 @@ use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\LeaveRequestController;
 
+
+Route::get('/', [AuthController::class, 'showLogin']);
 /*
 |--------------------------------------------------------------------------
 | AUTH ROUTES (PUBLIC)
@@ -33,7 +35,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 | AUTHENTICATED ROUTES
 |--------------------------------------------------------------------------
 */
-
+// Everything inside this group requires login
 Route::middleware(['auth'])->group(function () {
 
     /*
@@ -97,7 +99,6 @@ Route::middleware(['auth'])->group(function () {
     */
 
     Route::middleware(['role:employee,admin,manager'])->group(function () {
-
         Route::resource('leave_requests', LeaveRequestController::class);
     });
 

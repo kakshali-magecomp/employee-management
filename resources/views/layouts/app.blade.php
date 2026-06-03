@@ -10,7 +10,7 @@
     <title>Employee Management System</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <body class="bg-gray-100">
 
 <div class="flex">

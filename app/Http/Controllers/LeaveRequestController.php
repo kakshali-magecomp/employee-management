@@ -12,8 +12,8 @@ class LeaveRequestController extends Controller
     //Show all leave requests
     public function index()
     {
-        $leaves = LeaveRequest::with('employee')->latest()->get();
-        return view('leave_requests.index', compact('leaves'));
+        $leaves = LeaveRequest::with('employee')->latest()->get();//order by newest first
+        return view('leave_requests.index', compact('leaves'));//is a PHP function that creates an array from variables.
     }
 
     
@@ -51,7 +51,7 @@ class LeaveRequestController extends Controller
     public function show(string $id)
     {
         $leave = LeaveRequest::with('employee')->findOrFail($id);
-        return view('leave_requests.show', compact('leave'));
+        return view('leave_requests.show', compact('leave'));//is a PHP function that creates an array from variables.
     }
 
     // Edit leave request (optional - usually admin use)

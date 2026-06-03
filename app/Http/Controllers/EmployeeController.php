@@ -22,7 +22,6 @@ class EmployeeController extends Controller
     public function create()
     {
         $departments = Department::all();
-
         return view('employees.create', compact('departments'));
     }
 
@@ -40,6 +39,7 @@ class EmployeeController extends Controller
             'department_id' => 'required|exists:departments,id',
         ]);
 
+        //either all data is saved or nothing is saved
         DB::beginTransaction();
 
         try {
@@ -64,16 +64,15 @@ class EmployeeController extends Controller
                 'status' => $request->status,            
             ]);
 
-            DB::commit();
+            DB::commit();//save everithing permanently
 
             return redirect()->route('employees.index')
                 ->with('success', 'Employee created successfully');
 
         } catch (\Exception $e) {
 
-            DB::rollback();
-
-            return back()->with('error', $e->getMessage());
+            DB::rollback();//undo all database changes
+            return back()->with('error', $e->getMessage());//showa error msg
         }
     }
 
@@ -81,7 +80,7 @@ class EmployeeController extends Controller
     public function show(string $id)
     {
         $employee = Employee::with('department', 'user', 'leaveRequests')
-            ->findOrFail($id);
+            ->findOrFail($id);//findOrfail Laravel throws 404 automatically
 
         return view('employees.show', compact('employee'));
     }
@@ -91,7 +90,6 @@ class EmployeeController extends Controller
     {
         $employee = Employee::findOrFail($id);
         $departments = Department::all();
-
         return view('employees.edit', compact('employee', 'departments'));
     }
 
@@ -99,7 +97,6 @@ class EmployeeController extends Controller
     public function update(Request $request, string $id)
     {
         $employee = Employee::findOrFail($id);
-
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users,email,' . $employee->user_id, 
@@ -109,8 +106,8 @@ class EmployeeController extends Controller
             'department_id' => 'required|exists:departments,id',
         ]);
 
+        //either all data is saved or saved nothing
         DB::beginTransaction();
-
         try {
 
             // Update employee
@@ -131,16 +128,14 @@ class EmployeeController extends Controller
                     'email' => $request->email,
                 ]);
             }
-
+            //all data save permanently
             DB::commit();
-
             return redirect()->route('employees.index')
                 ->with('success', 'Employee updated successfully');
 
         } catch (\Exception $e) {
 
-            DB::rollback();
-
+            DB::rollback();//undo all database changes
             return back()->with('error', $e->getMessage());
         }
     }
@@ -149,7 +144,6 @@ class EmployeeController extends Controller
     public function destroy(string $id)
     {
         $employee = Employee::findOrFail($id);
-
         DB::beginTransaction();
 
         try {
@@ -159,7 +153,6 @@ class EmployeeController extends Controller
             }
 
             $employee->delete();
-
             DB::commit();
 
             return redirect()->route('employees.index')
@@ -168,7 +161,6 @@ class EmployeeController extends Controller
         } catch (\Exception $e) {
 
             DB::rollback();
-
             return back()->with('error', $e->getMessage());
         }
     }

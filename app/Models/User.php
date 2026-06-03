@@ -13,6 +13,7 @@ class User extends Authenticatable
     /**
      * Mass assignable attributes
      */
+    //fields you are allowed to insert/update in bulk using an array
     protected $fillable = [
         'name',
         'email',
@@ -24,17 +25,18 @@ class User extends Authenticatable
      * Hidden attributes (for arrays / JSON)
      */
     protected $hidden = [
-        'password',
+        'password',//ex:password is hidden for security purpose
         'remember_token',
     ];
 
     /**
      * Attribute casting
      */
+    //It converts data automatically when retrieved
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
+            'email_verified_at' => 'datetime',//Converts string → Carbon date object(real string object)
             'password' => 'hashed',
         ];
     }

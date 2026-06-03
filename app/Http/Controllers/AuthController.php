@@ -48,12 +48,10 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials)) {//This block runs ONLY when user is valid
 
             $request->session()->regenerate();
-
             $user = Auth::user();
-
             return $this->redirectUser($user);
         }
 
@@ -66,10 +64,8 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         Auth::logout();
-
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-
         return redirect()->route('login');
     }
 
