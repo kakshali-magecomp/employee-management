@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Employee;
 use App\Models\Department;
 use App\Models\LeaveRequest;
+use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
@@ -66,13 +67,20 @@ class DashboardController extends Controller
     public function employee()
     {
         $employee = auth()->user()->employee;
+        $totalleave = LeaveRequest::where('employee_id', $employee->id)->count();
         $pendingCount = LeaveRequest::where('employee_id',$employee->id)->where('status','pending')->count();
         $approvedCount = LeaveRequest::where('employee_id',$employee->id)->where('status','approved')->count();
         $rejectedCount = LeaveRequest::where('employee_id',$employee->id)->where('status','rejected')->count();
+        $usedLeaves = LeaveRequest::where('employee_id', $employee->id)->where('status', 'approved')->get()->sum('days');
+        $remainingBalance = 24 - $usedLeaves;
+        
         return view('dashboard.employee',compact(
                 'pendingCount',
+                'totalleave',
                 'approvedCount',
-                'rejectedCount'
+                'rejectedCount',
+                'remainingBalance',
+                'usedLeaves'
             )
         );
     }
@@ -87,6 +95,8 @@ class DashboardController extends Controller
         $pendingCount = $leaves->where('status', 'pending')->count();
         $approvedCount = $leaves->where('status', 'approved')->count();
         $rejectedCount = $leaves->where('status', 'rejected')->count();
+        // $leaves = LeaveRequest::where('employee_id', $employee->id)->get();
+
         return view('dashboard.employee.leaves',compact(
                 'leaves',
                 'pendingCount',

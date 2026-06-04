@@ -14,7 +14,9 @@ class EmployeeController extends Controller
     // show all employee
     public function index()
     {
-        $employees = Employee::with('department', 'user')->get();
+        $employees = Employee::with('department', 'user')
+            ->withCount('leaveRequests')
+            ->get();
         return view('employees.index', compact('employees'));
     }
 

@@ -29,6 +29,7 @@
                         <th class="py-3 px-4 text-left">From Date</th>
                         <th class="py-3 px-4 text-left">To Date</th>
                         <th class="py-3 px-4 text-left">Reason</th>
+                        <th class="py-3 px-4 text-left">Days</th>
                         <th class="py-3 px-4 text-left">Status</th>
                     </tr>
                 </thead>
@@ -49,6 +50,9 @@
 
                         <td class="py-3 px-4 text-gray-700">
                             {{ $leave->reason }}
+                        </td>
+                        <td class="py-3 px-4 text-gray-700 font-semibold">
+                            {{ $leave->days }} days
                         </td>
 
                         <!-- STATUS BADGE -->

@@ -122,9 +122,9 @@
 
                         @else
 
-                            <span class="text-gray-400 text-sm">
-                                Action Completed
-                            </span>
+                            <a href="{{ route('leave_requests.edit', $leave->id) }}" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-sm">
+                                Edit Status
+                            </a>
 
                         @endif
 

@@ -60,6 +60,10 @@ $authUser = auth()->user();
                 </th>
 
                 <th class="px-6 py-3 text-center text-sm font-semibold text-gray-700">
+                    Total Leaves
+                </th>
+
+                <th class="px-6 py-3 text-center text-sm font-semibold text-gray-700">
                     Status
                 </th>
 
@@ -89,6 +93,13 @@ $authUser = auth()->user();
 
                     <td class="px-6 py-4 text-gray-600">
                         {{ $employee->designation }}
+                    </td>
+
+
+                    <td class="px-6 py-4 text-center">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                            {{ $employee->leave_requests_count }}
+                        </span>
                     </td>
 
                     <td class="px-6 py-4 text-center">

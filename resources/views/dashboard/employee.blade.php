@@ -42,6 +42,13 @@
             <p class="text-gray-700"><b>Name:</b> {{ auth()->user()->name }}</p>
             <p class="text-gray-700"><b>Email:</b> {{ auth()->user()->email }}</p>
         </div>
+        <!-- total leave -->
+        <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition border-l-4 border-pink-500">
+            <h3 class="text-gray-500 mb-3 font-medium">Total Leave</h3>
+            <p class="text-yellow-600 text-2xl font-bold">
+                {{ $totalleave ?? 0 }}
+            </p>
+        </div>
 
         <!-- PENDING -->
         <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition border-l-4 border-yellow-500">
@@ -66,6 +73,18 @@
                 {{ $rejectedCount ?? 0 }}
             </p>
         </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow border-l-4 border-blue-500">
+
+    <h3 class="text-gray-500 mb-3 font-medium">
+        Total Leave Balance
+    </h3>
+
+    <p class="text-blue-600 text-2xl font-bold">
+        {{ $remainingBalance }} Days
+    </p>
+
+</div>
 
     </div>
 

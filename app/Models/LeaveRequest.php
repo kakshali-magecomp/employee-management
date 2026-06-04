@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 class LeaveRequest extends Model
 {
@@ -50,5 +51,14 @@ class LeaveRequest extends Model
     public function scopeRejected($query)
     {
         return $query->where('status', 'rejected');
+    }
+    public function getDaysAttribute()
+    {
+        //Carbon is a PHP library used for working with dates and times easily.
+        //parse() is used to convert a date string into a Carbon date object.
+        return Carbon::parse($this->from_date)
+            ->diffInDays(Carbon::parse($this->to_date)) + 1;
+
+        
     }
 }
