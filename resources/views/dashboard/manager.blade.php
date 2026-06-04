@@ -4,133 +4,181 @@
 
 @section('content')
 
-<!-- Page Header -->
+<!-- HEADER -->
 <div class="mb-8">
 
-    <h1 class="text-3xl font-bold text-gray-800">
-        Manager Dashboard
+    <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
+        👨‍💼 Manager Dashboard
     </h1>
 
-    <p class="text-gray-500 mt-1">
-        Welcome, {{ auth()->user()->name }}
+    <p class="text-gray-500 mt-2 text-lg">
+        Welcome back, <span class="font-semibold text-blue-600">{{ auth()->user()->name }}</span> 🚀
     </p>
 
 </div>
 
-<!-- Statistics Cards -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<!-- STATS -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
 
-    <!-- Team Employees -->
-    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-blue-500 hover:shadow-lg transition">
+    <!-- Employees -->
+    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-2xl p-6 shadow-lg hover:scale-105 transition duration-300">
 
-        <h3 class="text-gray-500 text-sm font-semibold uppercase">
-            Team Employees
-        </h3>
+        <div class="flex justify-between items-center">
+            <div>
+                <p class="text-sm uppercase opacity-80">
+                    Team Employees
+                </p>
 
-        <p class="text-4xl font-bold text-blue-600 mt-2">
-            {{ $totalEmployees }}
-        </p>
+                <h2 class="text-4xl font-bold mt-2">
+                    {{ $totalEmployees }}
+                </h2>
+            </div>
 
-    </div>
-
-    <!-- Active Employees -->
-    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-green-500 hover:shadow-lg transition">
-
-        <h3 class="text-gray-500 text-sm font-semibold uppercase">
-            Active Employees
-        </h3>
-
-        <p class="text-4xl font-bold text-green-600 mt-2">
-            {{ $activeEmployees }}
-        </p>
+            <div class="text-5xl">
+                🧑‍💻
+            </div>
+        </div>
 
     </div>
 
-    <!-- Pending Leaves -->
-    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-yellow-500 hover:shadow-lg transition">
+    <!-- Active -->
+    <div class="bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-2xl p-6 shadow-lg hover:scale-105 transition duration-300">
 
-        <h3 class="text-gray-500 text-sm font-semibold uppercase">
-            Pending Leaves
-        </h3>
+        <div class="flex justify-between items-center">
+            <div>
+                <p class="text-sm uppercase opacity-80">
+                    Active Employees
+                </p>
 
-        <p class="text-4xl font-bold text-yellow-500 mt-2">
-            {{ $pendingLeaves }}
-        </p>
+                <h2 class="text-4xl font-bold mt-2">
+                    {{ $activeEmployees }}
+                </h2>
+            </div>
+
+            <div class="text-5xl">
+                😎
+            </div>
+        </div>
 
     </div>
 
-    <!-- Rejected Leaves -->
-    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-red-500 hover:shadow-lg transition">
+    <!-- Pending -->
+    <div class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white rounded-2xl p-6 shadow-lg hover:scale-105 transition duration-300">
 
-        <h3 class="text-gray-500 text-sm font-semibold uppercase">
-            Rejected Leaves
-        </h3>
+        <div class="flex justify-between items-center">
+            <div>
+                <p class="text-sm uppercase opacity-80">
+                    Pending Leaves
+                </p>
 
-        <p class="text-4xl font-bold text-red-600 mt-2">
-            {{ $rejectedLeaves }}
-        </p>
+                <h2 class="text-4xl font-bold mt-2">
+                    {{ $pendingLeaves }}
+                </h2>
+            </div>
+
+            <div class="text-5xl">
+                🐌
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Rejected -->
+    <div class="bg-gradient-to-r from-red-500 to-pink-500 text-white rounded-2xl p-6 shadow-lg hover:scale-105 transition duration-300">
+
+        <div class="flex justify-between items-center">
+            <div>
+                <p class="text-sm uppercase opacity-80">
+                    Rejected Leaves
+                </p>
+
+                <h2 class="text-4xl font-bold mt-2">
+                    {{ $rejectedLeaves }}
+                </h2>
+            </div>
+
+            <div class="text-5xl">
+                😵
+            </div>
+        </div>
 
     </div>
 
 </div>
 
-<!-- Quick Actions -->
-<div class="bg-white rounded-xl shadow-md p-6 mb-8">
+<!-- QUICK ACTIONS -->
+<div class="bg-white rounded-3xl shadow-lg p-6 mb-8 border border-gray-100">
 
-    <h2 class="text-xl font-semibold text-gray-800 mb-4">
-        Quick Actions
+    <h2 class="text-2xl font-bold mb-5 text-gray-800">
+        ⚡ Quick Actions
     </h2>
 
     <div class="flex flex-wrap gap-4">
 
         <a href="{{ route('leave_requests.index') }}"
-           class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg shadow transition">
-            View Leave Requests
+           class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:scale-105 transition text-white px-6 py-3 rounded-xl shadow-lg font-semibold">
+
+            📋 View Leave Requests
+
         </a>
 
         <a href="{{ route('employees.index') }}"
-           class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg shadow transition">
-            View Employees
+           class="bg-gradient-to-r from-green-600 to-emerald-600 hover:scale-105 transition text-white px-6 py-3 rounded-xl shadow-lg font-semibold">
+
+            👨‍💻 View Employees
+
         </a>
 
     </div>
 
 </div>
 
-<!-- Manager Responsibilities -->
-<div class="bg-white rounded-xl shadow-md p-6">
+<!-- RESPONSIBILITIES -->
+<div class="bg-white rounded-3xl shadow-lg p-6 border border-gray-100">
 
-    <h2 class="text-xl font-semibold text-gray-800 mb-4">
-        Manager Responsibilities
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">
+        🎯 Manager Responsibilities
     </h2>
 
-    <div class="space-y-3">
+    <div class="grid md:grid-cols-2 gap-5">
 
-        <div class="flex items-center gap-3">
-            <span class="w-3 h-3 bg-blue-500 rounded-full"></span>
-            <p class="text-gray-700">
-                Approve or reject leave requests
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-xl hover:shadow-md transition">
+            <h3 class="font-bold text-blue-700 mb-2">
+                📝 Leave Management
+            </h3>
+
+            <p class="text-gray-600">
+                Approve or reject employee leave requests.
             </p>
         </div>
 
-        <div class="flex items-center gap-3">
-            <span class="w-3 h-3 bg-green-500 rounded-full"></span>
-            <p class="text-gray-700">
-                Monitor employee activity
+        <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-xl hover:shadow-md transition">
+            <h3 class="font-bold text-green-700 mb-2">
+                👀 Employee Monitoring
+            </h3>
+
+            <p class="text-gray-600">
+                Track employee activity and attendance.
             </p>
         </div>
 
-        <div class="flex items-center gap-3">
-            <span class="w-3 h-3 bg-purple-500 rounded-full"></span>
-            <p class="text-gray-700">
-                Track department performance
+        <div class="bg-purple-50 border-l-4 border-purple-500 p-4 rounded-xl hover:shadow-md transition">
+            <h3 class="font-bold text-purple-700 mb-2">
+                📈 Performance Tracking
+            </h3>
+
+            <p class="text-gray-600">
+                Monitor department productivity and growth.
             </p>
         </div>
 
-        <div class="flex items-center gap-3">
-            <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
-            <p class="text-gray-700">
-                Manage team leave requests
+        <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-xl hover:shadow-md transition">
+            <h3 class="font-bold text-yellow-700 mb-2">
+                🤹 Team Coordination
+            </h3>
+
+            <p class="text-gray-600">
+                Balance team workload and leave schedules.
             </p>
         </div>
 
