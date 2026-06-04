@@ -4,110 +4,232 @@
     <meta charset="UTF-8">
     <title>Employee Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+tailwind.config = {
+    darkMode: 'class'
+}
+</script>
 </head>
 
-<body class="bg-gradient-to-br from-gray-100 via-blue-50 to-indigo-100 min-h-screen">
-
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 min-h-screen transition-all duration-300 dark:bg-slate-900 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
 <!-- HEADER -->
-<div class="bg-white shadow-md px-6 py-4 flex items-center justify-between sticky top-0 z-10">
-    <h1 class="text-2xl font-bold text-indigo-700 tracking-wide">
-        Employee Dashboard
-    </h1>
+<div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-lg shadow-lg px-6 py-4 flex items-center justify-between sticky top-0 z-50 border-b border-gray-200 dark:border-slate-700">
 
-    <form method="POST" action="/logout">
-        @csrf
-        <button class="bg-red-500 hover:bg-red-600 transition text-white px-5 py-2 rounded-lg shadow">
-            Logout
+    <div>
+        <h1 class="text-3xl font-bold text-indigo-700 dark:text-indigo-400">
+            Employee Dashboard
+        </h1>
+    </div>
+
+    <div class="flex items-center gap-3">
+
+        <button id="themeToggle"
+            class="bg-gray-200 dark:bg-slate-700 px-4 py-2 rounded-lg hover:scale-105 transition">
+            🌙
         </button>
-    </form>
+
+        <form method="POST" action="/logout">
+            @csrf
+            <button class="bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded-xl shadow-lg transition hover:scale-105">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
 </div>
 
 <!-- CONTENT -->
 <div class="p-6 max-w-6xl mx-auto">
 
     <!-- WELCOME -->
-    <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-gray-800">
-            Welcome, <span class="text-indigo-600">{{ auth()->user()->name }}</span> 👋
-        </h2>
-        <p class="text-gray-500">Here is your dashboard overview</p>
-    </div>
+    <div class="mb-8 bg-white/70 dark:bg-slate-800/70 backdrop-blur-lg rounded-3xl p-8 shadow-xl">
+
+    <h2 class="text-3xl font-bold text-gray-800 dark:text-white">
+        Welcome Back,
+        <span class="text-indigo-600">
+            {{ auth()->user()->name }}
+        </span>
+        👋
+    </h2>
+
+    <p class="text-gray-500 dark:text-gray-300 mt-2">
+        Manage your leaves and profile information from one place.
+    </p>
+
+</div>
 
     <!-- INFO CARDS -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
         <!-- PROFILE CARD -->
-        <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition border-l-4 border-indigo-500">
-            <h3 class="text-gray-500 mb-3 font-medium">My Profile</h3>
-            <p class="text-gray-700"><b>Name:</b> {{ auth()->user()->name }}</p>
-            <p class="text-gray-700"><b>Email:</b> {{ auth()->user()->email }}</p>
-        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+
+    <div class="flex justify-between items-center mb-4">
+        <h3 class="font-semibold text-gray-600 dark:text-gray-300">
+            My Profile
+        </h3>
+
+        <span class="text-4xl">
+            🤓
+        </span>
+    </div>
+
+    <p class="text-gray-700 dark:text-white">
+        {{ auth()->user()->name }}
+    </p>
+
+    <p class="text-gray-500 dark:text-gray-300">
+        {{ auth()->user()->email }}
+    </p>
+
+</div>
         <!-- total leave -->
-        <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition border-l-4 border-pink-500">
-            <h3 class="text-gray-500 mb-3 font-medium">Total Leave</h3>
-            <p class="text-yellow-600 text-2xl font-bold">
-                {{ $totalleave ?? 0 }}
-            </p>
+        <div class="bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-3xl p-6 shadow-lg hover:scale-105 transition">
+
+    <div class="flex justify-between">
+        <div>
+            <p>Total Leaves</p>
+            <h2 class="text-4xl font-bold">
+                {{ $totalleave }}
+            </h2>
         </div>
 
+        <div class="text-5xl">
+            🗓️
+        </div>
+    </div>
+
+</div>
         <!-- PENDING -->
-        <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition border-l-4 border-yellow-500">
-            <h3 class="text-gray-500 mb-3 font-medium">Pending Leaves</h3>
-            <p class="text-yellow-600 text-2xl font-bold">
-                {{ $pendingCount ?? 0 }}
-            </p>
+        <div class="bg-gradient-to-r from-yellow-400 to-orange-400 text-white rounded-3xl p-6 shadow-lg hover:scale-105 transition">
+
+    <div class="flex justify-between">
+
+        <div>
+            <p>Pending</p>
+            <h2 class="text-4xl font-bold">
+                {{ $pendingCount }}
+            </h2>
         </div>
 
+        <span class="text-5xl">🫣</span>
+
+    </div>
+
+</div>
         <!-- APPROVED -->
-        <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition border-l-4 border-green-500">
-            <h3 class="text-gray-500 mb-3 font-medium">Approved Leaves</h3>
-            <p class="text-green-600 text-2xl font-bold">
-                {{ $approvedCount ?? 0 }}
-            </p>
+        <div class="bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-3xl p-6 shadow-lg hover:scale-105 transition">
+
+    <div class="flex justify-between">
+
+        <div>
+            <p>Approved</p>
+            <h2 class="text-4xl font-bold">
+                {{ $approvedCount }}
+            </h2>
         </div>
+
+        <span class="text-5xl">🕺</span>
+
+    </div>
+
+</div>
 
         <!-- REJECTED -->
-        <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition border-l-4 border-red-500">
-            <h3 class="text-gray-500 mb-3 font-medium">Rejected Leaves</h3>
-            <p class="text-red-600 text-2xl font-bold">
-                {{ $rejectedCount ?? 0 }}
-            </p>
+        <div class="bg-gradient-to-r from-red-500 to-rose-600 text-white rounded-3xl p-6 shadow-lg hover:scale-105 transition">
+
+    <div class="flex justify-between">
+
+        <div>
+            <p>Rejected</p>
+            <h2 class="text-4xl font-bold">
+                {{ $rejectedCount }}
+            </h2>
         </div>
 
-    <div class="bg-white p-6 rounded-2xl shadow border-l-4 border-blue-500">
+        <span class="text-5xl">💔</span>
 
-    <h3 class="text-gray-500 mb-3 font-medium">
-        Total Leave Balance
-    </h3>
+    </div>
 
-    <p class="text-blue-600 text-2xl font-bold">
-        {{ $remainingBalance }} Days
-    </p>
+</div>
+    <!-- total leave balance -->
+    <div class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-3xl p-6 shadow-lg hover:scale-105 transition">
+
+    <div class="flex justify-between">
+
+        <div>
+            <p>Leave Balance</p>
+            <h2 class="text-4xl font-bold">
+                {{ $remainingBalance }}
+            </h2>
+        </div>
+
+        <span class="text-5xl">🏖️</span>
+
+    </div>
 
 </div>
 
     </div>
 
     <!-- QUICK ACTIONS -->
-    <div class="mt-8 bg-white p-6 rounded-2xl shadow">
-        <h3 class="text-xl font-bold mb-4 text-gray-800">Quick Actions</h3>
+    <div class="mt-10 bg-white dark:bg-slate-800 rounded-3xl shadow-xl p-6">
 
-        <div class="flex flex-wrap gap-3">
+    <h3 class="text-xl font-bold mb-6 dark:text-white">
+        Quick Actions
+    </h3>
 
-            <a href="/leave_requests/create"
-               class="bg-indigo-600 hover:bg-indigo-700 transition text-white px-5 py-2 rounded-lg shadow">
-                + Apply for Leave
-            </a>
+    <div class="flex flex-wrap gap-4">
 
-            <a href="{{ route('dashboard.employee.leaves') }}"
-               class="bg-green-600 hover:bg-green-700 transition text-white px-5 py-2 rounded-lg shadow">
-                My Leaves
-            </a>
+        <a href="/leave_requests/create"
+           class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl shadow-lg transition hover:scale-105">
 
-        </div>
+            🙏 Apply Leave
+
+        </a>
+
+        <a href="{{ route('dashboard.employee.leaves') }}"
+           class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl shadow-lg transition hover:scale-105">
+
+            📋 My Leaves
+
+        </a>
+
     </div>
 
 </div>
 
+</div>
+<script>
+
+const toggleBtn = document.getElementById('themeToggle');
+
+toggleBtn.addEventListener('click', () => {
+
+    document.documentElement.classList.toggle('dark');
+
+    if(document.documentElement.classList.contains('dark')){
+
+        localStorage.theme = 'dark';
+        toggleBtn.innerHTML = '☀️';
+
+    } else {
+
+        localStorage.theme = 'light';
+        toggleBtn.innerHTML = '🌙';
+
+    }
+
+});
+
+if(localStorage.theme === 'dark'){
+
+    document.documentElement.classList.add('dark');
+    toggleBtn.innerHTML = '☀️';
+
+}
+
+</script>
 </body>
 </html>
