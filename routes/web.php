@@ -8,39 +8,41 @@ use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\LeaveRequestController;
 
-
 Route::get('/', [AuthController::class, 'showLogin']);
+
 /*
 |--------------------------------------------------------------------------
 | AUTH ROUTES (PUBLIC)
 |--------------------------------------------------------------------------
 */
 
-// // Register
-// Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-// Route::post('/register', [AuthController::class, 'register']);
-
-// Login
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 
-// Logout
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
-
 
 /*
 |--------------------------------------------------------------------------
 | AUTHENTICATED ROUTES
 |--------------------------------------------------------------------------
 */
-// Everything inside this group requires login
+
 Route::middleware(['auth'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | DASHBOARDS (SEPARATE)
+    | AI FEATURE
+    |--------------------------------------------------------------------------
+    */
+
+    Route::post('/ai/generate-reason', [LeaveRequestController::class, 'generateReason'])
+        ->name('ai.generate.reason');
+
+    /*
+    |--------------------------------------------------------------------------
+    | DASHBOARDS
     |--------------------------------------------------------------------------
     */
 
@@ -57,9 +59,7 @@ Route::middleware(['auth'])->group(function () {
         ->name('dashboard.employee');
 
     Route::get('/dashboard/employee/leaves', [LeaveRequestController::class, 'myLeaves'])
-        ->middleware('auth')
         ->name('dashboard.employee.leaves');
-
 
     /*
     |--------------------------------------------------------------------------
@@ -68,9 +68,10 @@ Route::middleware(['auth'])->group(function () {
     */
 
     Route::middleware(['role:admin'])->group(function () {
-        Route::resource('departments', DepartmentController::class);
-    });
 
+        Route::resource('departments', DepartmentController::class);
+
+    });
 
     /*
     |--------------------------------------------------------------------------
@@ -88,18 +89,18 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/leave/{id}/reject', [LeaveRequestController::class, 'reject'])
             ->name('leave.reject');
 
-        
     });
-
 
     /*
     |--------------------------------------------------------------------------
-    | ALL ROLES (employee, admin, manager)
+    | ALL ROLES
     |--------------------------------------------------------------------------
     */
 
     Route::middleware(['role:employee,admin,manager'])->group(function () {
+
         Route::resource('leave_requests', LeaveRequestController::class);
+
     });
 
 });

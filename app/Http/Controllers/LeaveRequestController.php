@@ -8,7 +8,16 @@ use Illuminate\Http\Request;
 
 class LeaveRequestController extends Controller
 {
-    
+    public function generateReason(Request $request)
+    {
+        $prompt = $request->prompt;
+
+        $response = "I would like to request leave due to {$prompt}. I will ensure all pending responsibilities are completed before my absence.";
+
+        return response()->json([
+            'reason' => $response
+        ]);
+    }
     //Show all leave requests
     public function index()
     {

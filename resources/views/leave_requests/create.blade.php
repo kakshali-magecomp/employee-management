@@ -42,14 +42,35 @@
             </div>
 
             <!-- REASON -->
-            <div>
-                <label for="reason" class="block text-gray-700 font-medium mb-1">
-                    Reason
-                </label>
-                <textarea id="reason" name="reason" rows="4"
-                    class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-400 focus:outline-none"
-                    placeholder="Write your reason for leave..."></textarea>
-            </div>
+            <!-- AI Input -->
+<div class="mb-4">
+    <label class="block mb-2 font-medium">
+        Describe Reason Briefly
+    </label>
+
+    <input
+        type="text"
+        id="prompt"
+        class="w-full border rounded-lg p-2"
+        placeholder="Example: Fever for 2 days">
+</div>
+
+    <!-- Generate Button -->
+    <div class="mb-4">
+    <button type="button" id="generateBtn" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg">
+        🤖 Generate AI Reason
+    </button>
+    </div>
+
+    <!-- Final Reason -->
+    <div class="mb-4">
+        <label class="block mb-2 font-medium">
+            Leave Reason
+        </label>
+
+        <textarea id="reason" name="reason" rows="5" class="w-full border rounded-lg p-3" required>
+        </textarea>
+    </div>
 
             <!-- BUTTONS -->
             <div class="flex gap-3 pt-2">
@@ -68,6 +89,24 @@
 
         </form>
     </div>
+<script>
+document.getElementById('generateBtn')
+.addEventListener('click', function() {
 
+    let prompt = document.getElementById('prompt').value;
+
+    if(prompt === '') {
+        alert('Please enter a short reason first');
+        return;
+    }
+
+    let generatedReason =
+        "I would like to request leave due to " +
+        prompt +
+        ". I will ensure all pending responsibilities are completed before my absence.";
+
+    document.getElementById('reason').value = generatedReason;
+});
+</script>
 </body>
 </html>
